@@ -1,0 +1,8 @@
+# Dependências usadas apenas para gerar a planilha de exemplo — não vão para o site
+node_modules/
+package-lock.json
+package.json
+
+# Sistema
+.DS_Store
+Thumbs.db
