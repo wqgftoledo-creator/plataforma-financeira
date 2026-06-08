@@ -25,7 +25,7 @@ Ou seja: **basta manter sua planilha em `data/financeiro.xlsx`.**
 
 ## 📊 Formato da planilha
 
-A planilha (`data/financeiro.xlsx`) precisa de uma aba com estas **4 colunas** (na 1ª linha):
+A planilha (`data/financeiro.xlsx`) precisa de uma aba com estas **4 colunas obrigatórias** (na 1ª linha):
 
 | mes      | receita  | custos | despesas |
 |----------|----------|--------|----------|
@@ -37,6 +37,18 @@ Regras:
 - **receita / custos / despesas**: valores em **reais** (pode usar formato brasileiro: `1.180.000,00`).
 - O resto (lucro, margens, EBITDA, KPIs, diagnóstico) é **calculado automaticamente**.
 - O nome das colunas é flexível: "faturamento" também é aceito no lugar de "receita".
+
+### Colunas opcionais — detalhamento de despesas por categoria
+
+Se quiser o gráfico **"Despesas por categoria"** com números reais, acrescente estas colunas
+(em reais). Sem elas, o gráfico mostra um aviso em vez de inventar uma divisão:
+
+| ... | pessoal | marketing | ocupacao | tecnologia | administrativo | logistica |
+|-----|---------|-----------|----------|------------|----------------|-----------|
+| ... | 99960   | 42840     | 33320    | 21420      | 19040          | 21420     |
+
+- Preencha só as que tiver — o que faltar para o total de `despesas` aparece como **"Não classificado"**.
+- Também dá para lançar essas categorias pelo formulário **Gerenciar dados → Lançar mês**.
 
 Para mudar o **nome do cliente** que aparece na tela, edite `data/config.json`:
 ```json

@@ -435,9 +435,21 @@
           <div class="field"><label>Receita bruta (R$)</label><input type="text" id="fReceita" placeholder="ex.: 1.180.000"></div>
           <div class="field"><label>Custos / CMV (R$)</label><input type="text" id="fCustos" placeholder="ex.: 602.000"></div>
           <div class="field"><label>Despesas operacionais (R$)</label><input type="text" id="fDespesas" placeholder="ex.: 326.000"></div>
-          <div class="field"><label>&nbsp;</label><button class="btn primary" id="saveMonth" style="width:100%;justify-content:center;padding:11px">Salvar lançamento</button></div>
+          <div class="field"><label>Prévia</label><div class="note" id="launchPreview" style="padding-top:11px">—</div></div>
         </div>
-        <p class="note" id="launchPreview"></p>
+        <details id="catDetails" style="margin:2px 0 16px;border:1px solid var(--line-soft);border-radius:11px;padding:12px 14px">
+          <summary style="cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">Detalhamento de despesas por categoria (opcional)</summary>
+          <p class="note" style="margin:11px 0 12px">Informe o valor de cada categoria em reais. Aparecem no gráfico “Despesas por categoria”. O que faltar para o total de despesas vira “Não classificado”.</p>
+          <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr">
+            <div class="field"><label>Pessoal</label><input type="text" id="cPessoal"></div>
+            <div class="field"><label>Marketing</label><input type="text" id="cMarketing"></div>
+            <div class="field"><label>Ocupação</label><input type="text" id="cOcupacao"></div>
+            <div class="field"><label>Tecnologia</label><input type="text" id="cTecnologia"></div>
+            <div class="field"><label>Administrativo</label><input type="text" id="cAdministrativo"></div>
+            <div class="field"><label>Logística</label><input type="text" id="cLogistica"></div>
+          </div>
+        </details>
+        <button class="btn primary" id="saveMonth" style="width:100%;justify-content:center;padding:12px">Salvar lançamento</button>
       </div>
 
       <div class="mpane" data-pane="import">
@@ -447,7 +459,7 @@
           <p>Aceita exportações de Excel/Google Sheets e do seu banco de dados.</p>
           <input type="file" id="fileInput" accept=".csv,text/csv,.txt" hidden>
         </div>
-        <p class="note" style="margin-top:16px"><b>Formato esperado (colunas):</b> <code>mes ; receita ; custos ; despesas</code> — o mês como <code>2025-01</code> ou <code>01/2025</code>. Separador <code>;</code> ou <code>,</code> e números em formato brasileiro (1.180.000,00) são aceitos.</p>
+        <p class="note" style="margin-top:16px"><b>Colunas obrigatórias:</b> <code>mes ; receita ; custos ; despesas</code> — mês como <code>2025-01</code> ou <code>01/2025</code>. Separador <code>;</code> ou <code>,</code> e números em formato brasileiro (1.180.000,00) são aceitos.<br><b>Colunas opcionais (detalhamento):</b> <code>pessoal ; marketing ; ocupacao ; tecnologia ; administrativo ; logistica</code> — se presentes, alimentam o gráfico de despesas por categoria.</p>
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn" id="downloadTemplate"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 20h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar modelo CSV</button>
         </div>
@@ -485,7 +497,10 @@
    ========================================================= */
 const LS_KEY='vertice_app_v2';
 const MESC=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const DESP_CATS=[['Pessoal',.42,'var(--coral)'],['Marketing',.18,'var(--gold)'],['Ocupação',.14,'var(--teal)'],['Tecnologia',.09,'var(--emerald)'],['Administrativo',.08,'#8a7bbf'],['Logística',.09,'#b8965a']];
+/* Categorias de despesa — lidas da planilha (colunas opcionais).
+   [chave da coluna, rótulo exibido, cor] */
+const CAT_DEFS=[['pessoal','Pessoal','var(--coral)'],['marketing','Marketing','var(--gold)'],['ocupacao','Ocupação','var(--teal)'],['tecnologia','Tecnologia','var(--emerald)'],['administrativo','Administrativo','#8a7bbf'],['logistica','Logística','#b8965a']];
+const CAT_FIELDS={pessoal:'cPessoal',marketing:'cMarketing',ocupacao:'cOcupacao',tecnologia:'cTecnologia',administrativo:'cAdministrativo',logistica:'cLogistica'};
 
 /* === FONTE DE DADOS PUBLICADA ===
    A plataforma lê estes arquivos do próprio repositório (na ordem abaixo).
@@ -506,7 +521,9 @@ function seedDemo(){
     2025:{rec:[820,860,910,880,950,1010,1080,1040,1120,1180,1240,1320],cus:[430,452,475,462,494,520,556,536,574,602,630,667],des:[238,250,262,255,270,286,300,295,312,326,340,360]}
   };
   const out=[];
-  [2024,2025].forEach(y=>{ for(let m=0;m<12;m++){ out.push({ym:y+'-'+String(m+1).padStart(2,'0'),receita:R[y].rec[m]*1000,custos:R[y].cus[m]*1000,despesas:R[y].des[m]*1000}); } });
+  [2024,2025].forEach(y=>{ for(let m=0;m<12;m++){ const des=R[y].des[m]*1000;
+    out.push({ym:y+'-'+String(m+1).padStart(2,'0'),receita:R[y].rec[m]*1000,custos:R[y].cus[m]*1000,despesas:des,
+      cats:{pessoal:Math.round(des*.42),marketing:Math.round(des*.18),ocupacao:Math.round(des*.14),tecnologia:Math.round(des*.09),administrativo:Math.round(des*.08),logistica:Math.round(des*.09)}}); } });
   return out;
 }
 function save(){ localStorage.setItem(LS_KEY,JSON.stringify(state)); }
@@ -536,12 +553,17 @@ function recordsFromObjects(arr){
   if(!arr||!arr.length)return [];
   const keys=Object.keys(arr[0]);
   const find=n=>keys.find(k=>stripAccents(k).includes(n));
+  const findExact=n=>keys.find(k=>stripAccents(k)===n);
   const kM=find('mes')||find('periodo')||find('data')||find('referencia');
   const kR=find('receita')||find('faturamento');
   const kC=find('custo'),kD=find('despesa');
   if(!kM||!kR)return [];
+  const catKeys={};CAT_DEFS.forEach(([key])=>{const k=findExact(key)||keys.find(h=>stripAccents(h).includes(key));if(k&&stripAccents(k)!=='despesas')catKeys[key]=k;});
   const out=[];
-  arr.forEach(o=>{const ym=anyToYM(o[kM]);if(!ym)return;out.push({ym,receita:parseNum(o[kR]),custos:kC?parseNum(o[kC]):0,despesas:kD?parseNum(o[kD]):0});});
+  arr.forEach(o=>{const ym=anyToYM(o[kM]);if(!ym)return;
+    const cats={};let hasCat=false;
+    for(const key in catKeys){const v=parseNum(o[catKeys[key]]);if(v){cats[key]=v;hasCat=true;}}
+    out.push({ym,receita:parseNum(o[kR]),custos:kC?parseNum(o[kC]):0,despesas:kD?parseNum(o[kD]):0,cats:hasCat?cats:null});});
   return out;
 }
 function xlsxToRecords(buf){
@@ -617,7 +639,9 @@ function deriv(r){const lucro=r.receita-r.custos-r.despesas;const lb=r.receita-r
     margLiq:r.receita?lucro/r.receita*100:0,
     margEbitda:r.receita?(lucro+r.receita*0.022)/r.receita*100:0};}
 function sortedMonths(){return [...state.months].sort((a,b)=>a.ym<b.ym?-1:1).map(deriv);}
-function aggregate(rows){const a={receita:0,custos:0,despesas:0};rows.forEach(r=>{a.receita+=r.receita;a.custos+=r.custos;a.despesas+=r.despesas;});return deriv(a);}
+function aggregate(rows){const a={receita:0,custos:0,despesas:0};const cats={};let hasCat=false;
+  rows.forEach(r=>{a.receita+=r.receita;a.custos+=r.custos;a.despesas+=r.despesas;if(r.cats){hasCat=true;for(const k in r.cats)cats[k]=(cats[k]||0)+r.cats[k];}});
+  const d=deriv(a);d.cats=hasCat?cats:null;return d;}
 
 function rangeRows(from,to){return sortedMonths().filter(r=>r.ym>=from&&r.ym<=to);}
 function compareRows(cur){
@@ -862,12 +886,23 @@ function buildMargins(rows,ml){
 
 /* DESPESAS */
 function buildDespesas(a){
+  const host=document.getElementById('despesasBars');
   document.getElementById('despTotalHint').textContent='Total '+brlC(a.despesas);
-  const host=document.getElementById('despesasBars');const tot=a.despesas;const data=DESP_CATS.map(c=>({n:c[0],v:tot*c[1],c:c[2],p:c[1]}));
+  if(!a.cats){
+    host.innerHTML=`<div style="padding:32px 18px;text-align:center;border:1px dashed var(--line-soft);border-radius:12px;margin-top:6px">
+      <div style="color:var(--ink-dim);font-size:13.5px;margin-bottom:8px">Detalhamento por categoria não informado na planilha.</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-mute);line-height:1.7">Adicione as colunas <b style="color:var(--gold)">pessoal · marketing · ocupacao · tecnologia · administrativo · logistica</b><br>na planilha (ou no lançamento manual) para ver esta análise.</div>
+    </div>`;
+    return;
+  }
+  let known=0;const data=[];
+  CAT_DEFS.forEach(([key,label,color])=>{const v=a.cats[key];if(v){data.push({n:label,v,c:color});known+=v;}});
+  const rem=a.despesas-known;
+  if(rem>a.despesas*0.005)data.push({n:'Não classificado',v:rem,c:'#5b6b62'});
   const max=Math.max(...data.map(d=>d.v))||1;
   host.innerHTML=data.map((d,i)=>`<div class="hbar-row"><div class="nm">${d.n}</div>
     <div class="hbar-track"><div class="hbar-fill" style="width:${d.v/max*100}%;height:100%;background:${d.c};border-radius:8px;animation-delay:${i*70}ms"></div></div>
-    <div class="amt">${brlC(d.v)} <span style="color:var(--ink-mute)">· ${Math.round(d.p*100)}%</span></div></div>`).join('');
+    <div class="amt">${brlC(d.v)} <span style="color:var(--ink-mute)">· ${a.despesas?Math.round(d.v/a.despesas*100):0}%</span></div></div>`).join('');
 }
 
 /* EFICIÊNCIA */
@@ -938,8 +973,9 @@ document.getElementById('mtabs').addEventListener('click',e=>{const b=e.target.c
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
 
 /* lançar mês */
-function upsertMonth(ym,receita,custos,despesas){
+function upsertMonth(ym,receita,custos,despesas,cats){
   const i=state.months.findIndex(m=>m.ym===ym);const rec={ym,receita,custos,despesas};
+  if(cats)rec.cats=cats;
   if(i>=0)state.months[i]=rec;else state.months.push(rec);
   save();
 }
@@ -948,8 +984,11 @@ document.getElementById('saveMonth').onclick=()=>{
   if(!ym){toast('Informe o mês.');return;}
   const rec=parseNum(document.getElementById('fReceita').value),cus=parseNum(document.getElementById('fCustos').value),des=parseNum(document.getElementById('fDespesas').value);
   if(!rec){toast('Informe a receita.');return;}
-  upsertMonth(ym,rec,cus,des);
+  const cats={};let hasCat=false;
+  for(const k in CAT_FIELDS){const v=parseNum(document.getElementById(CAT_FIELDS[k]).value);if(v){cats[k]=v;hasCat=true;}}
+  upsertMonth(ym,rec,cus,des,hasCat?cats:null);
   document.getElementById('fReceita').value='';document.getElementById('fCustos').value='';document.getElementById('fDespesas').value='';
+  for(const k in CAT_FIELDS)document.getElementById(CAT_FIELDS[k]).value='';
   toast('Mês '+ymLabel(ym,true)+' salvo.');afterDataChange();renderDataTable();
 };
 ['fReceita','fCustos','fDespesas'].forEach(id=>document.getElementById(id).addEventListener('input',updatePreview));
@@ -965,7 +1004,10 @@ function renderDataTable(){
     <td style="text-align:right"><button class="row-act" data-edit="${r.ym}">editar</button><button class="row-act del" data-del="${r.ym}">excluir</button></td></tr>`;});
   h+='</tbody></table>';wrap.innerHTML=h;
   wrap.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const r=state.months.find(m=>m.ym===b.dataset.edit);
-    switchTab('launch');document.getElementById('fMes').value=r.ym;document.getElementById('fReceita').value=r.receita;document.getElementById('fCustos').value=r.custos;document.getElementById('fDespesas').value=r.despesas;updatePreview();});
+    switchTab('launch');document.getElementById('fMes').value=r.ym;document.getElementById('fReceita').value=r.receita;document.getElementById('fCustos').value=r.custos;document.getElementById('fDespesas').value=r.despesas;
+    for(const k in CAT_FIELDS)document.getElementById(CAT_FIELDS[k]).value=(r.cats&&r.cats[k])?r.cats[k]:'';
+    if(r.cats)document.getElementById('catDetails').open=true;
+    updatePreview();});
   wrap.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.months=state.months.filter(m=>m.ym!==b.dataset.del);save();toast('Mês removido.');afterDataChange();renderDataTable();});
 }
 
@@ -978,18 +1020,12 @@ function normYM(s){s=(''+s).trim();
   if(m=s.match(/^(\d{4})\/(\d{1,2})$/))return m[1]+'-'+m[2].padStart(2,'0');
   return null;}
 function parseCSV(text){
-  const lines=text.replace(/^﻿/,'').trim().split(/\r?\n/).filter(l=>l.trim());
-  if(!lines.length)return {ok:0,err:'Arquivo vazio.'};
-  const delim=lines[0].includes(';')?';':',';
-  const header=lines[0].split(delim).map(stripAccents);
-  const col=name=>header.findIndex(h=>h.includes(name));
-  const ci={mes:col('mes')>=0?col('mes'):col('periodo')>=0?col('periodo'):col('data'),rec:col('receita'),cus:col('custo'),des:col('despesa')};
-  if(ci.mes<0||ci.rec<0)return {ok:0,err:'Não encontrei as colunas "mes" e "receita".'};
-  let n=0,skip=0;
-  for(let i=1;i<lines.length;i++){const c=lines[i].split(delim);const ym=normYM(c[ci.mes]);
-    if(!ym){skip++;continue;}
-    upsertMonth(ym,parseNum(c[ci.rec]),ci.cus>=0?parseNum(c[ci.cus]):0,ci.des>=0?parseNum(c[ci.des]):0);n++;}
-  return {ok:n,skip};
+  const objs=csvToObjects(text);
+  if(!objs.length)return {ok:0,err:'Arquivo vazio.'};
+  const recs=recordsFromObjects(objs);
+  if(!recs.length)return {ok:0,err:'Não encontrei as colunas "mes" e "receita".'};
+  recs.forEach(r=>upsertMonth(r.ym,r.receita,r.custos,r.despesas,r.cats||null));
+  return {ok:recs.length,skip:objs.length-recs.length};
 }
 function handleFile(file){const rd=new FileReader();rd.onload=e=>{const r=parseCSV(e.target.result);
   const el=document.getElementById('importResult');
@@ -1002,7 +1038,10 @@ dz.onclick=()=>fi.click();fi.onchange=()=>{if(fi.files[0])handleFile(fi.files[0]
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag');}));
 dz.addEventListener('drop',e=>{if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);});
 document.getElementById('downloadTemplate').onclick=()=>{
-  const csv='mes;receita;custos;despesas\n2025-01;820000;430000;238000\n2025-02;860000;452000;250000\n2025-03;910000;475000;262000';
+  const csv='mes;receita;custos;despesas;pessoal;marketing;ocupacao;tecnologia;administrativo;logistica\n'
+    +'2025-01;820000;430000;238000;99960;42840;33320;21420;19040;21420\n'
+    +'2025-02;860000;452000;250000;105000;45000;35000;22500;20000;22500\n'
+    +'2025-03;910000;475000;262000;110040;47160;36680;23580;20960;23580';
   downloadFile('modelo-vertice.csv',csv,'text/csv');};
 
 /* backup */
