@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..600&family=Hanken+Grotesk:wght@300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>/* define o tema antes de pintar a tela (evita "flash") */
+try{var _t=localStorage.getItem('vertice_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-theme',_t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 <style>
   :root{
     --bg:#0d1411; --bg-2:#101a16; --panel:#141f1a; --panel-2:#18241e;
@@ -16,6 +18,30 @@
     --gold:#C9A86A; --gold-bright:#e3c489; --emerald:#4FB286; --emerald-deep:#2f8d65;
     --coral:#E0654A; --coral-soft:#d98a6f; --teal:#5BA8A0;
     --radius:16px; --shadow:0 24px 60px -28px rgba(0,0,0,.7); --maxw:1320px;
+    /* superfícies (escuro) */
+    --grain:.04;
+    --btn-bg:rgba(20,31,26,.6); --glass:rgba(16,26,22,.45);
+    --header-a:rgba(13,20,17,.94); --header-b:rgba(13,20,17,.7);
+    --control-a:rgba(13,20,17,.92); --control-b:rgba(13,20,17,.78);
+    --chip-bg:rgba(13,20,17,.6); --select-bg:rgba(20,31,26,.8);
+    --input-bg:rgba(13,20,17,.7); --inset:rgba(13,20,17,.5);
+    --track:rgba(13,20,17,.7); --tip-bg:rgba(9,14,12,.96); --overlay:rgba(6,10,8,.7);
+  }
+  /* ===================== TEMA CLARO (papel) ===================== */
+  html[data-theme="light"]{
+    --bg:#F3EEE4; --bg-2:#eae1d2; --panel:#FCFAF4; --panel-2:#F6F1E8;
+    --line:rgba(154,120,54,.32); --line-soft:rgba(28,42,35,.13);
+    --ink:#1c2a23; --ink-dim:#4b5650; --ink-mute:#7c857d;
+    --gold:#9a7836; --gold-bright:#856228; --emerald:#2f8d65; --emerald-deep:#246b4d;
+    --coral:#c24a30; --coral-soft:#a64e35; --teal:#2f7a72;
+    --shadow:0 24px 50px -30px rgba(70,52,22,.30);
+    --grain:.028;
+    --btn-bg:rgba(255,255,255,.72); --glass:rgba(252,250,244,.62);
+    --header-a:rgba(247,243,235,.94); --header-b:rgba(247,243,235,.72);
+    --control-a:rgba(247,243,235,.92); --control-b:rgba(247,243,235,.8);
+    --chip-bg:rgba(255,255,255,.6); --select-bg:rgba(255,255,255,.86);
+    --input-bg:rgba(255,255,255,.86); --inset:rgba(28,42,35,.05);
+    --track:rgba(28,42,35,.10); --tip-bg:rgba(255,253,247,.98); --overlay:rgba(45,38,24,.45);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -28,7 +54,7 @@
     -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
   body::before{
-    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:var(--grain);mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
@@ -36,7 +62,7 @@
 
   /* HEADER */
   header.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);
-    background:linear-gradient(180deg,rgba(13,20,17,.94),rgba(13,20,17,.7));border-bottom:1px solid var(--line)}
+    background:linear-gradient(180deg,var(--header-a),var(--header-b));border-bottom:1px solid var(--line)}
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
   .brand{display:flex;align-items:center;gap:13px;text-decoration:none}
   .mark{width:38px;height:38px;border-radius:9px;flex:none;background:linear-gradient(150deg,#1c2a23,#0f1813);
@@ -46,35 +72,35 @@
   .brand span{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
   .top-actions{display:flex;align-items:center;gap:10px}
   .btn{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-    border-radius:9px;padding:10px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s;border:1px solid var(--line);background:rgba(20,31,26,.6);color:var(--ink-dim)}
+    border-radius:9px;padding:10px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s;border:1px solid var(--line);background:var(--btn-bg);color:var(--ink-dim)}
   .btn svg{width:14px;height:14px}
   .btn:hover{color:var(--ink);border-color:var(--gold);transform:translateY(-1px)}
   .btn.primary{background:var(--gold);color:var(--bg);border-color:var(--gold);box-shadow:0 8px 24px -10px rgba(201,168,106,.6)}
   .btn.primary:hover{color:var(--bg);transform:translateY(-2px)}
 
   /* CLIENT BAR */
-  .clientbar{border-bottom:1px solid var(--line-soft);background:rgba(16,26,22,.45)}
+  .clientbar{border-bottom:1px solid var(--line-soft);background:var(--glass)}
   .clientbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 28px;flex-wrap:wrap}
   .client-id{display:flex;align-items:center;gap:14px}
   .client-avatar{width:42px;height:42px;border-radius:11px;background:linear-gradient(150deg,var(--gold),#8a6f3e);display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:600;font-size:19px;color:var(--bg)}
   .client-meta .ck{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute)}
   .client-name{font-family:"Fraunces",serif;font-size:23px;font-weight:500;outline:none;border-bottom:1px dashed transparent;padding-bottom:1px}
   .client-name:focus{border-bottom-color:var(--gold)}
-  .period-pill{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-dim);background:rgba(13,20,17,.6);border:1px solid var(--line-soft);border-radius:30px;padding:7px 16px}
+  .period-pill{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-dim);background:var(--chip-bg);border:1px solid var(--line-soft);border-radius:30px;padding:7px 16px}
   .period-pill b{color:var(--gold)}
 
   /* CONTROLS */
   .controls{position:sticky;top:70px;z-index:55;backdrop-filter:blur(12px);
-    background:linear-gradient(180deg,rgba(13,20,17,.92),rgba(13,20,17,.78));border-bottom:1px solid var(--line)}
+    background:linear-gradient(180deg,var(--control-a),var(--control-b));border-bottom:1px solid var(--line)}
   .controls .wrap{display:flex;align-items:center;gap:16px;padding:14px 28px;flex-wrap:wrap}
   .ctrl{display:flex;align-items:center;gap:8px}
   .ctrl label{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute)}
-  select{font-family:"Hanken Grotesk",sans-serif;font-size:13px;color:var(--ink);background:rgba(20,31,26,.8);
+  select{font-family:"Hanken Grotesk",sans-serif;font-size:13px;color:var(--ink);background:var(--select-bg);
     border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px;cursor:pointer;outline:none;transition:.2s}
   select:hover,select:focus{border-color:var(--gold)}
   .presets{display:flex;gap:5px;flex-wrap:wrap}
   .presets button{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.04em;color:var(--ink-mute);
-    background:rgba(20,31,26,.6);border:1px solid var(--line-soft);border-radius:7px;padding:7px 11px;cursor:pointer;transition:.18s}
+    background:var(--btn-bg);border:1px solid var(--line-soft);border-radius:7px;padding:7px 11px;cursor:pointer;transition:.18s}
   .presets button:hover{color:var(--ink);border-color:var(--gold)}
   .presets button.active{background:var(--gold);color:var(--bg);border-color:var(--gold)}
   .ctrl-spacer{flex:1}
@@ -139,7 +165,7 @@
   @keyframes fadeIn{to{opacity:1}}
   .hit{fill:transparent;cursor:crosshair}
   .chart-tip{position:absolute;pointer-events:none;z-index:20;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;
-    background:rgba(9,14,12,.96);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;min-width:170px;box-shadow:var(--shadow)}
+    background:var(--tip-bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;min-width:170px;box-shadow:var(--shadow)}
   .chart-tip.show{opacity:1;transform:translateY(0)}
   .chart-tip .tmon{color:var(--gold);letter-spacing:.1em;margin-bottom:7px;font-size:10.5px;text-transform:uppercase}
   .chart-tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:3px;color:var(--ink-dim)}
@@ -147,7 +173,7 @@
 
   .hbar-row{display:grid;grid-template-columns:120px 1fr 110px;gap:13px;align-items:center;margin:12px 0}
   .hbar-row .nm{font-size:12.5px;color:var(--ink-dim)}
-  .hbar-track{height:13px;background:rgba(13,20,17,.7);border-radius:8px;overflow:hidden;border:1px solid var(--line-soft)}
+  .hbar-track{height:13px;background:var(--track);border-radius:8px;overflow:hidden;border:1px solid var(--line-soft)}
   .hbar-row .amt{font-family:"IBM Plex Mono",monospace;font-size:12px;text-align:right;color:var(--ink)}
 
   /* diagnostics + insights */
@@ -194,7 +220,7 @@
   .reveal.in{opacity:1;transform:none}
 
   /* MODAL */
-  .overlay{position:fixed;inset:0;z-index:200;background:rgba(6,10,8,.7);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow:auto}
+  .overlay{position:fixed;inset:0;z-index:200;background:var(--overlay);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow:auto}
   .overlay.open{display:flex}
   .modal{width:min(840px,100%);background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
   .modal-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line-soft)}
@@ -208,10 +234,10 @@
   .mpane{display:none}.mpane.active{display:block}
   .field{margin-bottom:14px}
   .field label{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:6px}
-  .field input{width:100%;font-family:"Hanken Grotesk",sans-serif;font-size:14px;color:var(--ink);background:rgba(13,20,17,.7);border:1px solid var(--line-soft);border-radius:9px;padding:11px 13px;outline:none;transition:.2s}
+  .field input{width:100%;font-family:"Hanken Grotesk",sans-serif;font-size:14px;color:var(--ink);background:var(--input-bg);border:1px solid var(--line-soft);border-radius:9px;padding:11px 13px;outline:none;transition:.2s}
   .field input:focus{border-color:var(--gold)}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .dropzone{border:1.5px dashed var(--line);border-radius:13px;padding:34px 20px;text-align:center;transition:.2s;cursor:pointer;background:rgba(13,20,17,.4)}
+  .dropzone{border:1.5px dashed var(--line);border-radius:13px;padding:34px 20px;text-align:center;transition:.2s;cursor:pointer;background:var(--inset)}
   .dropzone.drag{border-color:var(--gold);background:rgba(201,168,106,.08)}
   .dropzone svg{width:34px;height:34px;opacity:.6;margin-bottom:10px}
   .dropzone b{color:var(--gold)}
@@ -249,6 +275,7 @@
       <span><b>VÉRTICE</b><span>Inteligência Financeira</span></span>
     </a>
     <div class="top-actions">
+      <button class="btn" id="themeToggle" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro" style="padding:10px 12px"><span id="themeIcon" style="display:flex"></span></button>
       <button class="btn" id="openData"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z" stroke="currentColor" stroke-width="1.6"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="currentColor" stroke-width="1.6"/></svg>Gerenciar dados</button>
       <button class="btn" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6v-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>PDF</button>
       <button class="btn primary" id="quickImport"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Importar mês</button>
@@ -917,7 +944,7 @@ function buildEff(a,cur){
     {k:'Margem bruta',v:pct(a.margBruta),s:'após CMV'},
   ];
   const host=document.getElementById('effGrid');host.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px';
-  host.innerHTML=data.map(d=>`<div style="background:rgba(13,20,17,.5);border:1px solid var(--line-soft);border-radius:11px;padding:14px">
+  host.innerHTML=data.map(d=>`<div style="background:var(--inset);border:1px solid var(--line-soft);border-radius:11px;padding:14px">
     <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)">${d.k}</div>
     <div style="font-family:'Fraunces',serif;font-size:21px;margin-top:6px;font-variant-numeric:tabular-nums">${d.v}</div>
     <div style="font-size:11px;color:var(--gold);font-family:'IBM Plex Mono',monospace;margin-top:2px">${d.s}</div></div>`).join('');
@@ -1062,6 +1089,23 @@ function afterDataChange(){populateControls();renderAll();}
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+
+/* ---- TEMA CLARO / ESCURO ---- */
+const THEME_KEY='vertice_theme';
+const ICON_SUN='<svg viewBox="0 0 24 24" fill="none" style="width:15px;height:15px"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const ICON_MOON='<svg viewBox="0 0 24 24" fill="none" style="width:15px;height:15px"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+function currentTheme(){return document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const ic=document.getElementById('themeIcon');
+  if(ic)ic.innerHTML = t==='light'?ICON_MOON:ICON_SUN; // mostra o ícone do modo para onde vai
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.getElementById('themeToggle').onclick=()=>{
+  applyTheme(currentTheme()==='light'?'dark':'light');
+  if(typeof renderAll==='function')try{renderAll();}catch(e){}
+};
+applyTheme(currentTheme()); // sincroniza o ícone com o tema já definido no <head>
 
 /* INIT */
 document.getElementById('refreshBtn').onclick=()=>{toast('Atualizando da planilha…');boot();};
