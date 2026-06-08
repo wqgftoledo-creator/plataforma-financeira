@@ -348,6 +348,7 @@ try{var _t=localStorage.getItem('vertice_theme')||((window.matchMedia&&matchMedi
 
 <div class="tabbar"><div class="wrap">
   <button class="tabbtn active" data-tab="financeiro"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 16V9m4 7V6m4 10v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Financeiro</button>
+  <button class="tabbtn" data-tab="clientes"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M17 11a3 3 0 0 0 0-6m4 15c0-2.5-1.5-4.2-4-4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Clientes</button>
   <button class="tabbtn" data-tab="comercial"><svg viewBox="0 0 24 24" fill="none"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Comercial</button>
 </div></div>
 
@@ -477,6 +478,30 @@ try{var _t=localStorage.getItem('vertice_theme')||((window.matchMedia&&matchMedi
   </div></section>
 
   </div><!-- /tab-financeiro -->
+
+  <div class="tab-pane" id="tab-clientes">
+    <div class="wrap" style="padding-top:34px">
+      <div class="sec-head reveal"><div><div class="idx">Portfólio · Clientes</div><div class="tt">Movimentação da carteira vs. ano anterior</div></div><p>Novos, retidos (em alta/queda) e perdidos — sempre comparando ao mesmo período do ano anterior.</p></div>
+    </div>
+    <section><div class="wrap"><div class="kpis" id="pfKpiGrid"></div></div></section>
+    <section><div class="wrap"><div class="grid-2">
+      <div class="panel reveal"><div class="panel-head"><h3>Ponte de receita</h3><span class="hint">ano anterior → atual</span></div><svg id="bridgeChart" viewBox="0 0 640 380" style="width:100%;height:auto"></svg></div>
+      <div class="panel reveal"><div class="panel-head"><h3>Movimentação da carteira</h3><span class="hint" id="pfMoveHint"></span></div><div id="pfBreakdown"></div></div>
+    </div></div></section>
+    <section><div class="wrap">
+      <div class="sec-head reveal"><div><div class="idx">Vendas por cliente</div><div class="tt">Consulta individual no período</div></div><p>Selecione um cliente — barras = período atual; linha tracejada = ano anterior.</p></div>
+      <div class="panel reveal">
+        <div class="panel-head"><h3>Faturamento mensal do cliente</h3><select id="cliSelect" style="min-width:230px"></select></div>
+        <div id="cliStats" style="margin:8px 0 6px"></div>
+        <svg id="cliChart" viewBox="0 0 1060 320" style="width:100%;height:auto"></svg>
+        <div class="legend"><span class="lg"><i style="background:var(--gold)"></i>Período atual</span><span class="lg line"><i style="background:var(--ink-mute)"></i>Mesmo mês — ano anterior</span></div>
+      </div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="sec-head reveal"><div><div class="idx">Detalhe</div><div class="tt">Todos os clientes</div></div><p>Status e variação vs. ano anterior.</p></div>
+      <div class="panel reveal" style="padding:8px 16px 12px;overflow:auto"><table id="pfTable"></table></div>
+    </div></section>
+  </div><!-- /tab-clientes -->
 
   <div class="tab-pane" id="tab-comercial">
     <div class="wrap" style="padding-top:34px">
@@ -840,7 +865,7 @@ function renderAll(){
   buildEff(agg,cur);
   buildDiagnostics(cur,agg,aggCmp);
   buildTable(cur,ml);
-  renderOperacional();renderClientes();renderComercial();
+  renderOperacional();renderClientes();renderComercial();renderPortfolio();
 
   document.getElementById('footClient').textContent='Relatório de '+state.client;
 }
@@ -1169,17 +1194,20 @@ function afterDataChange(){populateControls();renderAll();}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 
 /* ================= DIMENSÃO DE CLIENTES + ABA COMERCIAL ================= */
-const CLIENT_DEFS=[
- ['Banco Meridiano','Serviços Financeiros',0.18,45],
- ['Apex Indústria','Indústria',0.14,60],
- ['Vitalis Saúde','Saúde',0.12,30],
- ['Rede Âncora Varejo','Varejo',0.11,28],
- ['TecnoSfera Software','Tecnologia',0.10,30],
- ['Construtora Horizonte','Construção',0.09,75],
- ['Grupo Delta Logística','Logística',0.08,45],
- ['Aurora Alimentos','Alimentos',0.07,21],
- ['Lumière Cosméticos','Cosméticos',0.06,30],
- ['Ônix Energia','Energia',0.05,60],
+/* carteira: [nome, segmento, prazo, peso2024, peso2025] — peso 0 = inativo no ano */
+const CLIENT_ROSTER=[
+ ['Banco Meridiano','Serviços Financeiros',45,18,18],
+ ['Apex Indústria','Indústria',60,14,15],
+ ['Vitalis Saúde','Saúde',30,12,8],
+ ['Rede Âncora Varejo','Varejo',28,11,12],
+ ['TecnoSfera Software','Tecnologia',30,8,14],
+ ['Construtora Horizonte','Construção',75,11,7],
+ ['Grupo Delta Logística','Logística',45,8,9],
+ ['Aurora Alimentos','Alimentos',21,10,0],
+ ['Lumière Cosméticos','Cosméticos',30,8,0],
+ ['Ônix Energia','Energia',60,0,6],
+ ['Nimbus Telecom','Telecom',30,0,7],
+ ['Praïa Hotelaria','Turismo',40,0,4],
 ];
 const numf=v=>nf.format(Math.round(v));
 function ymInRange(ym){return ym>=state.filter.from&&ym<=state.filter.to;}
@@ -1211,10 +1239,12 @@ function parseComercialObjects(arr){
   return out;
 }
 function seedClientes(months){const rows=[];months.forEach((mo,i)=>{
-  const raws=CLIENT_DEFS.map((c,idx)=>c[2]*(1+0.18*Math.sin(i*0.6+idx*1.2)));const sum=raws.reduce((a,b)=>a+b,0);
+  const year=+mo.ym.slice(0,4);const wcol=year===2024?3:4;
+  const act=CLIENT_ROSTER.map((c,idx)=>({idx,w:c[wcol]})).filter(o=>o.w>0);
+  const raws=act.map(o=>o.w*(1+0.16*Math.sin(i*0.6+o.idx*1.1)));const sum=raws.reduce((a,b)=>a+b,0);
   let fats=raws.map(r=>Math.round(mo.receita*r/sum));const diff=mo.receita-fats.reduce((a,b)=>a+b,0);
   let mx=0;fats.forEach((f,k)=>{if(f>fats[mx])mx=k;});fats[mx]+=diff;
-  CLIENT_DEFS.forEach((c,idx)=>rows.push({cliente:c[0],segmento:c[1],prazo:c[3],ym:mo.ym,fat:fats[idx]}));});return rows;}
+  act.forEach((o,k)=>{const c=CLIENT_ROSTER[o.idx];rows.push({cliente:c[0],segmento:c[1],prazo:c[2],ym:mo.ym,fat:fats[k]});});});return rows;}
 function seedComercial(months){return months.map((mo,i)=>{const visitas=Math.round(15000*(1+0.035*i)*(1+0.08*Math.sin(i*0.9)));
   const leads=Math.round(visitas*(0.038+0.0006*i)),propostas=Math.round(leads*0.40),vendas=Math.round(propostas*(0.30+0.004*i));
   return {ym:mo.ym,visitas,leads,propostas,vendas,investimento:Math.round(mo.receita*0.045)};});}
@@ -1336,6 +1366,111 @@ function buildComTable(rows){
   const sum=k=>rows.reduce((a,b)=>a+b[k],0),v=sum('visitas');
   h+=`<tr style="border-top:2px solid var(--line)"><td style="color:var(--gold)">TOTAL</td><td>${numf(v)}</td><td>${numf(sum('leads'))}</td><td>${numf(sum('propostas'))}</td><td style="color:var(--emerald)">${numf(sum('vendas'))}</td><td>${pct(v?sum('vendas')/v*100:0,2)}</td><td>${brlC(sum('investimento'))}</td></tr></tbody>`;
   document.getElementById('comTable').innerHTML=h;
+}
+
+/* ================= PORTFÓLIO DE CLIENTES (retenção vs. ano anterior) ================= */
+const ST_DEF={novo:['Novo','var(--gold)'],crescimento:['Retido ↑','var(--emerald)'],queda:['Retido ↓','var(--coral-soft)'],perdido:['Perdido','var(--coral)']};
+function stBadge(s){const d=ST_DEF[s];return `<span style="font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:20px;border:1px solid ${d[1]};color:${d[1]};white-space:nowrap">${d[0]}</span>`;}
+function prevYM(ym){const a=ym.split('-');return (+a[0]-1)+'-'+a[1];}
+function computePortfolio(){
+  const curYMs=rangeRows(state.filter.from,state.filter.to).map(r=>r.ym);
+  const cset=new Set(curYMs),pset=new Set(curYMs.map(prevYM));
+  const cur={},prev={},meta={};
+  CLIENTES.forEach(r=>{
+    if(cset.has(r.ym)){cur[r.cliente]=(cur[r.cliente]||0)+r.fat;meta[r.cliente]=meta[r.cliente]||{segmento:r.segmento,prazo:r.prazo};}
+    if(pset.has(r.ym)){prev[r.cliente]=(prev[r.cliente]||0)+r.fat;meta[r.cliente]=meta[r.cliente]||{segmento:r.segmento,prazo:r.prazo};}
+  });
+  const names=new Set([...Object.keys(cur),...Object.keys(prev)]);const list=[];
+  names.forEach(n=>{const c=cur[n]||0,p=prev[n]||0;let st;
+    if(p===0&&c>0)st='novo';else if(p>0&&c===0)st='perdido';else if(c>=p)st='crescimento';else st='queda';
+    list.push({cliente:n,cur:c,prev:p,delta:p?(c-p)/p*100:null,status:st,segmento:(meta[n]||{}).segmento||'',prazo:(meta[n]||{}).prazo||0});});
+  list.sort((a,b)=>b.cur-a.cur);
+  return {list,prevCount:Object.keys(prev).length,curCount:Object.keys(cur).length,hasPrev:Object.keys(prev).length>0};
+}
+function renderPortfolio(){
+  const pf=computePortfolio(),L=pf.list,grid=document.getElementById('pfKpiGrid');
+  if(!L.length){grid.innerHTML=emptyBox('Sem dados de clientes para o período.');
+    ['bridgeChart','cliChart'].forEach(id=>document.getElementById(id).innerHTML='');
+    ['pfBreakdown','pfTable','cliStats'].forEach(id=>document.getElementById(id).innerHTML='');document.getElementById('cliSelect').innerHTML='';return;}
+  const novos=L.filter(x=>x.status==='novo'),perd=L.filter(x=>x.status==='perdido'),cre=L.filter(x=>x.status==='crescimento'),que=L.filter(x=>x.status==='queda');
+  const retidos=cre.concat(que);
+  const recNovos=novos.reduce((a,b)=>a+b.cur,0),recPerd=perd.reduce((a,b)=>a+b.prev,0);
+  const expans=cre.reduce((a,b)=>a+(b.cur-b.prev),0),contr=que.reduce((a,b)=>a+(b.cur-b.prev),0);
+  const baseAnt=L.reduce((a,b)=>a+b.prev,0),atual=L.reduce((a,b)=>a+b.cur,0);
+  const retencao=pf.prevCount?retidos.length/pf.prevCount*100:null;
+  const nrrBase=retidos.reduce((a,b)=>a+b.prev,0),nrrCur=retidos.reduce((a,b)=>a+b.cur,0),nrr=nrrBase?nrrCur/nrrBase*100:null;
+  const saldo=novos.length-perd.length;
+  grid.innerHTML=
+    miniKpi('var(--teal)','Clientes ativos',pf.curCount,pf.hasPrev?((saldo>=0?'+':'')+saldo+' vs. ano ant.'):'no período',saldo>=0?'var(--emerald)':'var(--coral-soft)')+
+    miniKpi('var(--gold)','Novos',novos.length,'+'+brlC(recNovos),'var(--emerald)')+
+    miniKpi('var(--coral)','Perdidos',perd.length,'−'+brlC(recPerd),'var(--coral-soft)')+
+    miniKpi('var(--emerald)','Taxa de retenção',retencao==null?'—':pct(retencao,0),'da carteira anterior')+
+    miniKpi('var(--gold-bright)','Receita retida (NRR)',nrr==null?'—':pct(nrr,0),'>100% = expansão',nrr!=null&&nrr>=100?'var(--emerald)':'var(--coral-soft)')+
+    miniKpi('#8a7bbf','Saldo de carteira',(saldo>=0?'+':'')+saldo,novos.length+' novos · '+perd.length+' perdidos');
+  document.getElementById('pfMoveHint').textContent=L.length+' clientes';
+  if(pf.hasPrev)buildBridge(baseAnt,recNovos,expans,contr,recPerd,atual);else document.getElementById('bridgeChart').innerHTML=emptyBox('Selecione um período com ano anterior disponível para a ponte de receita.');
+  buildBreakdown(novos,cre,que,perd);
+  buildPfTable(L);
+  const sel=document.getElementById('cliSelect'),prevSel=sel.value,names=L.map(x=>x.cliente);
+  sel.innerHTML=names.map(n=>`<option value="${n}">${n}</option>`).join('');
+  sel.value=names.includes(prevSel)?prevSel:names[0];
+  sel.onchange=()=>renderClienteExplorer(sel.value);
+  renderClienteExplorer(sel.value);
+}
+function buildBreakdown(novos,cre,que,perd){
+  const groups=[['Novos',novos,'var(--gold)','cur'],['Em crescimento',cre,'var(--emerald)','cur'],['Em queda',que,'var(--coral-soft)','cur'],['Perdidos',perd,'var(--coral)','prev']];
+  const host=document.getElementById('pfBreakdown');host.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px';
+  host.innerHTML=groups.map(([lab,arr,col,fld])=>{
+    const items=arr.slice().sort((a,b)=>b[fld]-a[fld]);
+    const rowsH=items.length?items.map(c=>`<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;margin:5px 0"><span style="color:var(--ink-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.cliente}</span><span style="font-family:'IBM Plex Mono',monospace;color:var(--ink)">${brlC(c[fld])}</span></div>`).join(''):`<div style="font-size:12px;color:var(--ink-mute);margin-top:6px">—</div>`;
+    return `<div style="background:var(--inset);border:1px solid var(--line-soft);border-radius:11px;padding:13px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="width:8px;height:8px;border-radius:2px;background:${col}"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)">${lab}</span><span style="margin-left:auto;font-family:'Fraunces',serif;font-size:18px">${arr.length}</span></div>${rowsH}</div>`;
+  }).join('');
+}
+function buildBridge(base,novos,expans,contr,perd,atual){
+  const svg=document.getElementById('bridgeChart');const W=640,H=380,pl=54,pr=20,pt=24,pb=58,plotH=H-pt-pb;
+  const seq=[{lab:'Ano ant.',val:base,lo:0,hi:base,col:'var(--gold)',tot:1}];let run=base;
+  const step=(lab,delta,col)=>{const from=run,to=run+delta;seq.push({lab,val:delta,lo:Math.min(from,to),hi:Math.max(from,to),col});run=to;};
+  step('+ Novos',novos,'var(--emerald)');step('+ Expansão',expans,'var(--teal)');step('− Contração',contr,'var(--coral-soft)');step('− Perdidos',-perd,'var(--coral)');
+  seq.push({lab:'Atual',val:atual,lo:0,hi:atual,col:'var(--gold-bright)',tot:1});
+  const maxY=Math.max(...seq.map(s=>s.hi),base,atual)*1.06||1,yOf=v=>pt+plotH*(1-v/maxY);
+  const n=seq.length,slot=(W-pl-pr)/n,bw=Math.min(56,slot*0.6);let s='';
+  for(let g=0;g<=4;g++){const v=maxY*g/4,y=yOf(v);s+=`<line class="gridline" x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}"/><text class="axlab" x="${pl-9}" y="${y+3}" text-anchor="end">${brlAxis(v)}</text>`;}
+  seq.forEach((st,i)=>{const cx=pl+slot*i+slot/2,x=cx-bw/2,yT=yOf(st.hi),yB=yOf(st.lo),h=Math.max(yB-yT,2);
+    s+=`<rect class="wf-bar" x="${x}" y="${yT}" width="${bw}" height="${h}" rx="3" fill="${st.col}" style="animation-delay:${i*110}ms"/>`;
+    s+=`<text x="${cx}" y="${yT-7}" text-anchor="middle" font-size="10" fill="var(--ink)">${(st.tot?'':(st.val>=0?'+':'−'))+brlC(Math.abs(st.val))}</text>`;
+    s+=`<text class="axlab" x="${cx}" y="${H-pb+16}" text-anchor="middle" font-size="9.5">${st.lab}</text>`;});
+  svg.innerHTML=s;
+}
+function buildPfTable(L){
+  const order={novo:0,crescimento:1,queda:2,perdido:3};
+  const rows=L.slice().sort((a,b)=>(order[a.status]-order[b.status])||(b.cur-a.cur));
+  let h=`<thead><tr><th>Cliente</th><th>Segmento</th><th>Status</th><th>Atual</th><th>Ano ant.</th><th>Δ%</th><th>Prazo</th></tr></thead><tbody>`;
+  rows.forEach(r=>{const dtxt=r.status==='novo'?'novo':(r.status==='perdido'?'−100%':((r.delta>=0?'+':'')+r.delta.toFixed(0)+'%'));const dcol=(r.status==='queda'||r.status==='perdido')?'var(--coral-soft)':'var(--emerald)';
+    h+=`<tr><td>${r.cliente}</td><td style="text-align:left;color:var(--ink-mute)">${r.segmento||'—'}</td><td style="text-align:left">${stBadge(r.status)}</td><td>${brlC(r.cur)}</td><td style="color:var(--ink-mute)">${brlC(r.prev)}</td><td style="color:${dcol}">${dtxt}</td><td>${r.prazo||'—'} d</td></tr>`;});
+  h+='</tbody>';document.getElementById('pfTable').innerHTML=h;
+}
+function renderClienteExplorer(name){
+  const stats=document.getElementById('cliStats'),svg=document.getElementById('cliChart');
+  const ymList=rangeRows(state.filter.from,state.filter.to).map(r=>r.ym);
+  const byYm={};CLIENTES.forEach(r=>{if(r.cliente===name)byYm[r.ym]=(byYm[r.ym]||0)+r.fat;});
+  const data=ymList.map(ym=>({ym,cur:byYm[ym]||0,prev:byYm[prevYM(ym)]||0}));
+  const totCur=data.reduce((a,b)=>a+b.cur,0),totPrev=data.reduce((a,b)=>a+b.prev,0);
+  const delta=totPrev?(totCur-totPrev)/totPrev*100:null;
+  let st='novo';if(totPrev>0&&totCur===0)st='perdido';else if(totPrev===0&&totCur>0)st='novo';else if(totCur>=totPrev)st='crescimento';else st='queda';
+  const meta=CLIENTES.find(r=>r.cliente===name)||{};
+  stats.innerHTML=`<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)">Faturamento no período</div><div style="font-family:'Fraunces',serif;font-size:24px">${brlC(totCur)}</div></div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)">Ano anterior</div><div style="font-family:'Fraunces',serif;font-size:24px;color:var(--ink-mute)">${brlC(totPrev)}</div></div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)">Variação</div><div style="font-family:'Fraunces',serif;font-size:24px;color:${delta==null?'var(--ink-mute)':(delta>=0?'var(--emerald)':'var(--coral-soft)')}">${delta==null?'—':(delta>=0?'+':'')+delta.toFixed(0)+'%'}</div></div>
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:center">${stBadge(st)}<span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-mute)">prazo ${meta.prazo||'—'} d</span></div></div>`;
+  const W=1060,H=320,pl=58,pr=24,pt=22,pb=40,plotW=W-pl-pr,plotH=H-pt-pb;
+  const maxY=Math.max(...data.map(d=>Math.max(d.cur,d.prev)),1)*1.12,yOf=v=>pt+plotH*(1-v/maxY);
+  const n=data.length,slot=plotW/n,bw=Math.min(40,slot*0.5),stc=ST_DEF[st][1];let s='';
+  for(let g=0;g<=4;g++){const v=maxY*g/4,y=yOf(v);s+=`<line class="gridline" x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}"/><text class="axlab" x="${pl-10}" y="${y+3}" text-anchor="end">${brlAxis(v)}</text>`;}
+  data.forEach((d,i)=>{const cx=pl+slot*i+slot/2,x=cx-bw/2,y1=yOf(d.cur);s+=`<rect class="bar-seg" x="${x}" y="${y1}" width="${bw}" height="${yOf(0)-y1}" rx="2" fill="${stc}" style="animation-delay:${i*38}ms"/>`;if(n<=14||i%2===0)s+=`<text class="axlab" x="${cx}" y="${H-pb+18}" text-anchor="middle">${ymLabel(d.ym,multiYear)}</text>`;});
+  const pts=data.map((d,i)=>[pl+slot*i+slot/2,yOf(d.prev)]);
+  if(pts.length>1)s+=`<path class="draw" d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--ink-mute)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>`;
+  svg.innerHTML=s;
 }
 
 /* ---- TEMA CLARO / ESCURO ---- */

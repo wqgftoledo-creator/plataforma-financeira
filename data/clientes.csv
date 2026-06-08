@@ -1,241 +1,229 @@
 cliente;segmento;prazo_dias;mes;faturamento
-Banco Meridiano;Servicos Financeiros;45;2024-01;120194
-Apex Industria;Industria;60;2024-01;109169
-Vitalis Saude;Saude;30;2024-01;89873
-Rede Ancora Varejo;Varejo;28;2024-01;67602
-TecnoSfera Software;Tecnologia;30;2024-01;54802
-Construtora Horizonte;Construcao;75;2024-01;57075
-Grupo Delta Logistica;Logistica;45;2024-01;61052
-Aurora Alimentos;Alimentos;21;2024-01;53933
-Lumiere Cosmeticos;Cosmeticos;30;2024-01;38808
-Onix Energia;Energia;60;2024-01;27492
-Banco Meridiano;Servicos Financeiros;45;2024-02;135619
-Apex Industria;Industria;60;2024-02;112534
-Vitalis Saude;Saude;30;2024-02;84156
-Rede Ancora Varejo;Varejo;28;2024-02;63429
-TecnoSfera Software;Tecnologia;30;2024-02;58879
-Construtora Horizonte;Construcao;75;2024-02;65005
-Grupo Delta Logistica;Logistica;45;2024-02;64548
-Aurora Alimentos;Alimentos;21;2024-02;51426
-Lumiere Cosmeticos;Cosmeticos;30;2024-02;35866
-Onix Energia;Energia;60;2024-02;28538
-Banco Meridiano;Servicos Financeiros;45;2024-03;150368
-Apex Industria;Industria;60;2024-03;112329
-Vitalis Saude;Saude;30;2024-03;79007
-Rede Ancora Varejo;Varejo;28;2024-03;64581
-TecnoSfera Software;Tecnologia;30;2024-03;67939
-Construtora Horizonte;Construcao;75;2024-03;73581
-Grupo Delta Logistica;Logistica;45;2024-03;66033
-Aurora Alimentos;Alimentos;21;2024-03;48505
-Lumiere Cosmeticos;Cosmeticos;30;2024-03;35343
-Onix Energia;Energia;60;2024-03;32314
-Banco Meridiano;Servicos Financeiros;45;2024-04;148678
-Apex Industria;Industria;60;2024-04;100890
-Vitalis Saude;Saude;30;2024-04;71104
-Rede Ancora Varejo;Varejo;28;2024-04;66554
-TecnoSfera Software;Tecnologia;30;2024-04;74220
-Construtora Horizonte;Construcao;75;2024-04;74620
-Grupo Delta Logistica;Logistica;45;2024-04;60394
-Aurora Alimentos;Alimentos;21;2024-04;42998
-Lumiere Cosmeticos;Cosmeticos;30;2024-04;35190
-Onix Energia;Energia;60;2024-04;35352
-Banco Meridiano;Servicos Financeiros;45;2024-05;153976
-Apex Industria;Industria;60;2024-05;98271
-Vitalis Saude;Saude;30;2024-05;75112
-Rede Ancora Varejo;Varejo;28;2024-05;79676
-TecnoSfera Software;Tecnologia;30;2024-05;87164
-Construtora Horizonte;Construcao;75;2024-05;79201
-Grupo Delta Logistica;Logistica;45;2024-05;59100
-Aurora Alimentos;Alimentos;21;2024-05;43961
-Lumiere Cosmeticos;Cosmeticos;30;2024-05;41341
-Onix Energia;Energia;60;2024-05;42198
-Banco Meridiano;Servicos Financeiros;45;2024-06;150071
-Apex Industria;Industria;60;2024-06;95971
-Vitalis Saude;Saude;30;2024-06;83996
-Rede Ancora Varejo;Varejo;28;2024-06;94453
-TecnoSfera Software;Tecnologia;30;2024-06;95920
-Construtora Horizonte;Construcao;75;2024-06;78604
-Grupo Delta Logistica;Logistica;45;2024-06;56851
-Aurora Alimentos;Alimentos;21;2024-06;47496
-Lumiere Cosmeticos;Cosmeticos;30;2024-06;49079
-Onix Energia;Energia;60;2024-06;47559
-Banco Meridiano;Servicos Financeiros;45;2024-07;144128
-Apex Industria;Industria;60;2024-07;99962
-Vitalis Saude;Saude;30;2024-07;99151
-Rede Ancora Varejo;Varejo;28;2024-07;109373
-TecnoSfera Software;Tecnologia;30;2024-07;100385
-Construtora Horizonte;Construcao;75;2024-07;75844
-Grupo Delta Logistica;Logistica;45;2024-07;57312
-Aurora Alimentos;Alimentos;21;2024-07;55019
-Lumiere Cosmeticos;Cosmeticos;30;2024-07;57764
-Onix Energia;Energia;60;2024-07;51062
-Banco Meridiano;Servicos Financeiros;45;2024-08;127231
-Apex Industria;Industria;60;2024-08;101045
-Vitalis Saude;Saude;30;2024-08;106245
-Rede Ancora Varejo;Varejo;28;2024-08;108795
-TecnoSfera Software;Tecnologia;30;2024-08;90055
-Construtora Horizonte;Construcao;75;2024-08;65947
-Grupo Delta Logistica;Logistica;45;2024-08;55970
-Aurora Alimentos;Alimentos;21;2024-08;59041
-Lumiere Cosmeticos;Cosmeticos;30;2024-08;58846
-Onix Energia;Energia;60;2024-08;46825
-Banco Meridiano;Servicos Financeiros;45;2024-09;131730
-Apex Industria;Industria;60;2024-09;118563
-Vitalis Saude;Saude;30;2024-09;122294
-Rede Ancora Varejo;Varejo;28;2024-09;113179
-TecnoSfera Software;Tecnologia;30;2024-09;86374
-Construtora Horizonte;Construcao;75;2024-09;66085
-Grupo Delta Logistica;Logistica;45;2024-09;64448
-Aurora Alimentos;Alimentos;21;2024-09;69073
-Lumiere Cosmeticos;Cosmeticos;30;2024-09;62803
-Onix Energia;Energia;60;2024-09;45451
-Banco Meridiano;Servicos Financeiros;45;2024-10;140988
-Apex Industria;Industria;60;2024-10;134518
-Vitalis Saude;Saude;30;2024-10;128802
-Rede Ancora Varejo;Varejo;28;2024-10;107504
-TecnoSfera Software;Tecnologia;30;2024-10;79520
-Construtora Horizonte;Construcao;75;2024-10;68334
-Grupo Delta Logistica;Logistica;45;2024-10;73226
-Aurora Alimentos;Alimentos;21;2024-10;74506
-Lumiere Cosmeticos;Cosmeticos;30;2024-10;60979
-Onix Energia;Energia;60;2024-10;41623
-Banco Meridiano;Servicos Financeiros;45;2024-11;161928
-Apex Industria;Industria;60;2024-11;151558
-Vitalis Saude;Saude;30;2024-11;131154
-Rede Ancora Varejo;Varejo;28;2024-11;100926
-TecnoSfera Software;Tecnologia;30;2024-11;77998
-Construtora Horizonte;Construcao;75;2024-11;77017
-Grupo Delta Logistica;Logistica;45;2024-11;83855
-Aurora Alimentos;Alimentos;21;2024-11;77832
-Lumiere Cosmeticos;Cosmeticos;30;2024-11;57937
-Onix Energia;Energia;60;2024-11;39795
-Banco Meridiano;Servicos Financeiros;45;2024-12;189713
-Apex Industria;Industria;60;2024-12;164833
-Vitalis Saude;Saude;30;2024-12;128644
-Rede Ancora Varejo;Varejo;28;2024-12;95950
-TecnoSfera Software;Tecnologia;30;2024-12;83285
-Construtora Horizonte;Construcao;75;2024-12;90364
-Grupo Delta Logistica;Logistica;45;2024-12;93402
-Aurora Alimentos;Alimentos;21;2024-12;78037
-Lumiere Cosmeticos;Cosmeticos;30;2024-12;54788
-Onix Energia;Energia;60;2024-12;40984
-Banco Meridiano;Servicos Financeiros;45;2025-01;164906
-Apex Industria;Industria;60;2025-01;129492
-Vitalis Saude;Saude;30;2025-01;93177
-Rede Ancora Varejo;Varejo;28;2025-01;72610
-TecnoSfera Software;Tecnologia;30;2025-01;72421
-Construtora Horizonte;Construcao;75;2025-01;79836
-Grupo Delta Logistica;Logistica;45;2025-01;75278
-Aurora Alimentos;Alimentos;21;2025-01;57203
-Lumiere Cosmeticos;Cosmeticos;30;2025-01;40414
-Onix Energia;Energia;60;2025-01;34663
-Banco Meridiano;Servicos Financeiros;45;2025-02;179788
-Apex Industria;Industria;60;2025-02;127322
-Vitalis Saude;Saude;30;2025-02;88798
-Rede Ancora Varejo;Varejo;28;2025-02;77719
-TecnoSfera Software;Tecnologia;30;2025-02;85176
-Construtora Horizonte;Construcao;75;2025-02;89141
-Grupo Delta Logistica;Logistica;45;2025-02;75659
-Aurora Alimentos;Alimentos;21;2025-02;54225
-Lumiere Cosmeticos;Cosmeticos;30;2025-02;41722
-Onix Energia;Energia;60;2025-02;40450
-Banco Meridiano;Servicos Financeiros;45;2025-03;188406
-Apex Industria;Industria;60;2025-03;123017
-Vitalis Saude;Saude;30;2025-03;89638
-Rede Ancora Varejo;Varejo;28;2025-03;90150
-TecnoSfera Software;Tecnologia;30;2025-03;100384
-Construtora Horizonte;Construcao;75;2025-03;95836
-Grupo Delta Logistica;Logistica;45;2025-03;73980
-Aurora Alimentos;Alimentos;21;2025-03;53356
-Lumiere Cosmeticos;Cosmeticos;30;2025-03;47072
-Onix Energia;Energia;60;2025-03;48161
-Banco Meridiano;Servicos Financeiros;45;2025-04;171976
-Apex Industria;Industria;60;2025-04;108834
-Vitalis Saude;Saude;30;2025-04;89070
-Rede Ancora Varejo;Varejo;28;2025-04;98430
-TecnoSfera Software;Tecnologia;30;2025-04;104052
-Construtora Horizonte;Construcao;75;2025-04;89419
-Grupo Delta Logistica;Logistica;45;2025-04;65104
-Aurora Alimentos;Alimentos;21;2025-04;51136
-Lumiere Cosmeticos;Cosmeticos;30;2025-04;50994
-Onix Energia;Energia;60;2025-04;50985
-Banco Meridiano;Servicos Financeiros;45;2025-05;169125
-Apex Industria;Industria;60;2025-05;111825
-Vitalis Saude;Saude;30;2025-05;105161
-Rede Ancora Varejo;Varejo;28;2025-05;118075
-TecnoSfera Software;Tecnologia;30;2025-05;113863
-Construtora Horizonte;Construcao;75;2025-05;88996
-Grupo Delta Logistica;Logistica;45;2025-05;65204
-Aurora Alimentos;Alimentos;21;2025-05;58723
-Lumiere Cosmeticos;Cosmeticos;30;2025-05;61798
-Onix Energia;Energia;60;2025-05;57230
-Banco Meridiano;Servicos Financeiros;45;2025-06;162714
-Apex Industria;Industria;60;2025-06;120837
-Vitalis Saude;Saude;30;2025-06;124864
-Rede Ancora Varejo;Varejo;28;2025-06;133096
-TecnoSfera Software;Tecnologia;30;2025-06;115534
-Construtora Horizonte;Construcao;75;2025-06;85169
-Grupo Delta Logistica;Logistica;45;2025-06;67958
-Aurora Alimentos;Alimentos;21;2025-06;69181
-Lumiere Cosmeticos;Cosmeticos;30;2025-06;71145
-Onix Energia;Energia;60;2025-06;59502
-Banco Meridiano;Servicos Financeiros;45;2025-07;163024
-Apex Industria;Industria;60;2025-07;139114
-Vitalis Saude;Saude;30;2025-07;146055
-Rede Ancora Varejo;Varejo;28;2025-07;142019
-TecnoSfera Software;Tecnologia;30;2025-07;112123
-Construtora Horizonte;Construcao;75;2025-07;83176
-Grupo Delta Logistica;Logistica;45;2025-07;76098
-Aurora Alimentos;Alimentos;21;2025-07;81751
-Lumiere Cosmeticos;Cosmeticos;30;2025-07;77871
-Onix Energia;Energia;60;2025-07;58769
-Banco Meridiano;Servicos Financeiros;45;2025-08;157228
-Apex Industria;Industria;60;2025-08;147424
-Vitalis Saude;Saude;30;2025-08;146939
-Rede Ancora Varejo;Varejo;28;2025-08;128614
-TecnoSfera Software;Tecnologia;30;2025-08;95769
-Construtora Horizonte;Construcao;75;2025-08;77371
-Grupo Delta Logistica;Logistica;45;2025-08;80013
-Aurora Alimentos;Alimentos;21;2025-08;84000
-Lumiere Cosmeticos;Cosmeticos;30;2025-08;72260
-Onix Energia;Energia;60;2025-08;50382
-Banco Meridiano;Servicos Financeiros;45;2025-09;180766
-Apex Industria;Industria;60;2025-09;172214
-Vitalis Saude;Saude;30;2025-09;156582
-Rede Ancora Varejo;Varejo;28;2025-09;124651
-TecnoSfera Software;Tecnologia;30;2025-09;93403
-Construtora Horizonte;Construcao;75;2025-09;86522
-Grupo Delta Logistica;Logistica;45;2025-09;94426
-Aurora Alimentos;Alimentos;21;2025-09;91818
-Lumiere Cosmeticos;Cosmeticos;30;2025-09;71275
-Onix Energia;Energia;60;2025-09;48343
-Banco Meridiano;Servicos Financeiros;45;2025-10;209735
-Apex Industria;Industria;60;2025-10;189690
-Vitalis Saude;Saude;30;2025-10;155251
-Rede Ancora Varejo;Varejo;28;2025-10;116567
-TecnoSfera Software;Tecnologia;30;2025-10;95125
-Construtora Horizonte;Construcao;75;2025-10;99603
-Grupo Delta Logistica;Logistica;45;2025-10;106226
-Aurora Alimentos;Alimentos;21;2025-10;93283
-Lumiere Cosmeticos;Cosmeticos;30;2025-10;66898
-Onix Energia;Energia;60;2025-10;47622
-Banco Meridiano;Servicos Financeiros;45;2025-11;241304
-Apex Industria;Industria;60;2025-11;199086
-Vitalis Saude;Saude;30;2025-11;148196
-Rede Ancora Varejo;Varejo;28;2025-11;111971
-TecnoSfera Software;Tecnologia;30;2025-11;104770
-Construtora Horizonte;Construcao;75;2025-11;115770
-Grupo Delta Logistica;Logistica;45;2025-11;114359
-Aurora Alimentos;Alimentos;21;2025-11;90622
-Lumiere Cosmeticos;Cosmeticos;30;2025-11;63222
-Onix Energia;Energia;60;2025-11;50700
-Banco Meridiano;Servicos Financeiros;45;2025-12;272498
-Apex Industria;Industria;60;2025-12;202374
-Vitalis Saude;Saude;30;2025-12;142082
-Rede Ancora Varejo;Varejo;28;2025-12;116912
-TecnoSfera Software;Tecnologia;30;2025-12;123653
-Construtora Horizonte;Construcao;75;2025-12;133523
-Grupo Delta Logistica;Logistica;45;2025-12;119115
-Aurora Alimentos;Alimentos;21;2025-12;87204
-Lumiere Cosmeticos;Cosmeticos;30;2025-12;63851
-Onix Energia;Energia;60;2025-12;58788
+Banco Meridiano;Servicos Financeiros;45;2024-01;118216
+Apex Industria;Industria;60;2024-01;105056
+Vitalis Saude;Saude;30;2024-01;89005
+Rede Ancora Varejo;Varejo;28;2024-01;70419
+TecnoSfera Software;Tecnologia;30;2024-01;44541
+Construtora Horizonte;Construcao;75;2024-01;64088
+Grupo Delta Logistica;Logistica;45;2024-01;55159
+Aurora Alimentos;Alimentos;21;2024-01;76059
+Lumiere Cosmeticos;Cosmeticos;30;2024-01;57457
+Banco Meridiano;Servicos Financeiros;45;2024-02;131816
+Apex Industria;Industria;60;2024-02;108948
+Vitalis Saude;Saude;30;2024-02;84916
+Rede Ancora Varejo;Varejo;28;2024-02;65750
+TecnoSfera Software;Tecnologia;30;2024-02;45487
+Construtora Horizonte;Construcao;75;2024-02;71727
+Grupo Delta Logistica;Logistica;45;2024-02;60554
+Aurora Alimentos;Alimentos;21;2024-02;76858
+Lumiere Cosmeticos;Cosmeticos;30;2024-02;53944
+Banco Meridiano;Servicos Financeiros;45;2024-03;145985
+Apex Industria;Industria;60;2024-03;110599
+Vitalis Saude;Saude;30;2024-03;81231
+Rede Ancora Varejo;Varejo;28;2024-03;65493
+TecnoSfera Software;Tecnologia;30;2024-03;50760
+Construtora Horizonte;Construcao;75;2024-03;82665
+Grupo Delta Logistica;Logistica;45;2024-03;65483
+Aurora Alimentos;Alimentos;21;2024-03;76236
+Lumiere Cosmeticos;Cosmeticos;30;2024-03;51548
+Banco Meridiano;Servicos Financeiros;45;2024-04;145614
+Apex Industria;Industria;60;2024-04;101739
+Vitalis Saude;Saude;30;2024-04;73820
+Rede Ancora Varejo;Varejo;28;2024-04;65586
+TecnoSfera Software;Tecnologia;30;2024-04;55249
+Construtora Horizonte;Construcao;75;2024-04;87467
+Grupo Delta Logistica;Logistica;45;2024-04;63649
+Aurora Alimentos;Alimentos;21;2024-04;69150
+Lumiere Cosmeticos;Cosmeticos;30;2024-04;47726
+Banco Meridiano;Servicos Financeiros;45;2024-05;153197
+Apex Industria;Industria;60;2024-05;101497
+Vitalis Saude;Saude;30;2024-05;77516
+Rede Ancora Varejo;Varejo;28;2024-05;77045
+TecnoSfera Software;Tecnologia;30;2024-05;66305
+Construtora Horizonte;Construcao;75;2024-05;97994
+Grupo Delta Logistica;Logistica;45;2024-05;65499
+Aurora Alimentos;Alimentos;21;2024-05;69127
+Lumiere Cosmeticos;Cosmeticos;30;2024-05;51820
+Banco Meridiano;Servicos Financeiros;45;2024-06;152086
+Apex Industria;Industria;60;2024-06;100532
+Vitalis Saude;Saude;30;2024-06;85137
+Rede Ancora Varejo;Varejo;28;2024-06;91134
+TecnoSfera Software;Tecnologia;30;2024-06;75606
+Construtora Horizonte;Construcao;75;2024-06;102501
+Grupo Delta Logistica;Logistica;45;2024-06;64258
+Aurora Alimentos;Alimentos;21;2024-06;69980
+Lumiere Cosmeticos;Cosmeticos;30;2024-06;58766
+Banco Meridiano;Servicos Financeiros;45;2024-07;148392
+Apex Industria;Industria;60;2024-07;104338
+Vitalis Saude;Saude;30;2024-07;98551
+Rede Ancora Varejo;Varejo;28;2024-07;106626
+TecnoSfera Software;Tecnologia;30;2024-07;82213
+Construtora Horizonte;Construcao;75;2024-07;102576
+Grupo Delta Logistica;Logistica;45;2024-07;63029
+Aurora Alimentos;Alimentos;21;2024-07;75179
+Lumiere Cosmeticos;Cosmeticos;30;2024-07;69096
+Banco Meridiano;Servicos Financeiros;45;2024-08;131958
+Apex Industria;Industria;60;2024-08;103384
+Vitalis Saude;Saude;30;2024-08;104135
+Rede Ancora Varejo;Varejo;28;2024-08;107773
+TecnoSfera Software;Tecnologia;30;2024-08;76160
+Construtora Horizonte;Construcao;75;2024-08;89635
+Grupo Delta Logistica;Logistica;45;2024-08;57456
+Aurora Alimentos;Alimentos;21;2024-08;76765
+Lumiere Cosmeticos;Cosmeticos;30;2024-08;72734
+Banco Meridiano;Servicos Financeiros;45;2024-09;135853
+Apex Industria;Industria;60;2024-09;118178
+Vitalis Saude;Saude;30;2024-09;119066
+Rede Ancora Varejo;Varejo;28;2024-09;114089
+TecnoSfera Software;Tecnologia;30;2024-09;74389
+Construtora Horizonte;Construcao;75;2024-09;86631
+Grupo Delta Logistica;Logistica;45;2024-09;61262
+Aurora Alimentos;Alimentos;21;2024-09;88831
+Lumiere Cosmeticos;Cosmeticos;30;2024-09;81701
+Banco Meridiano;Servicos Financeiros;45;2024-10;142882
+Apex Industria;Industria;60;2024-10;131175
+Vitalis Saude;Saude;30;2024-10;125528
+Rede Ancora Varejo;Varejo;28;2024-10;110206
+TecnoSfera Software;Tecnologia;30;2024-10;68214
+Construtora Horizonte;Construcao;75;2024-10;83768
+Grupo Delta Logistica;Logistica;45;2024-10;66242
+Aurora Alimentos;Alimentos;21;2024-10;97951
+Lumiere Cosmeticos;Cosmeticos;30;2024-10;84034
+Banco Meridiano;Servicos Financeiros;45;2024-11;160648
+Apex Industria;Industria;60;2024-11;146053
+Vitalis Saude;Saude;30;2024-11;128987
+Rede Ancora Varejo;Varejo;28;2024-11;104816
+TecnoSfera Software;Tecnologia;30;2024-11;64842
+Construtora Horizonte;Construcao;75;2024-11;88374
+Grupo Delta Logistica;Logistica;45;2024-11;75143
+Aurora Alimentos;Alimentos;21;2024-11;106969
+Lumiere Cosmeticos;Cosmeticos;30;2024-11;84168
+Banco Meridiano;Servicos Financeiros;45;2024-12;185193
+Apex Industria;Industria;60;2024-12;158892
+Vitalis Saude;Saude;30;2024-12;128606
+Rede Ancora Varejo;Varejo;28;2024-12;99908
+TecnoSfera Software;Tecnologia;30;2024-12;65856
+Construtora Horizonte;Construcao;75;2024-12;100044
+Grupo Delta Logistica;Logistica;45;2024-12;85827
+Aurora Alimentos;Alimentos;21;2024-12;113472
+Lumiere Cosmeticos;Cosmeticos;30;2024-12;82202
+Banco Meridiano;Servicos Financeiros;45;2025-01;164509
+Apex Industria;Industria;60;2025-01;139202
+Vitalis Saude;Saude;30;2025-01;65134
+Rede Ancora Varejo;Varejo;28;2025-01;83618
+TecnoSfera Software;Tecnologia;30;2025-01;98587
+Construtora Horizonte;Construcao;75;2025-01;57977
+Grupo Delta Logistica;Logistica;45;2025-01;84006
+Onix Energia;Energia;60;2025-01;40996
+Nimbus Telecom;Telecom;30;2025-01;51273
+Praia Hotelaria;Turismo;40;2025-01;34698
+Banco Meridiano;Servicos Financeiros;45;2025-02;175264
+Apex Industria;Industria;60;2025-02;136030
+Vitalis Saude;Saude;30;2025-02;61319
+Rede Ancora Varejo;Varejo;28;2025-02;84716
+TecnoSfera Software;Tecnologia;30;2025-02;110802
+Construtora Horizonte;Construcao;75;2025-02;65066
+Grupo Delta Logistica;Logistica;45;2025-02;87235
+Onix Energia;Energia;60;2025-02;43019
+Nimbus Telecom;Telecom;30;2025-02;58304
+Praia Hotelaria;Turismo;40;2025-02;38245
+Banco Meridiano;Servicos Financeiros;45;2025-03;180944
+Apex Industria;Industria;60;2025-03;131055
+Vitalis Saude;Saude;30;2025-03;60301
+Rede Ancora Varejo;Varejo;28;2025-03;93182
+TecnoSfera Software;Tecnologia;30;2025-03;128392
+Construtora Horizonte;Construcao;75;2025-03;71530
+Grupo Delta Logistica;Logistica;45;2025-03;87871
+Onix Energia;Energia;60;2025-03;48626
+Nimbus Telecom;Telecom;30;2025-03;67084
+Praia Hotelaria;Turismo;40;2025-03;41015
+Banco Meridiano;Servicos Financeiros;45;2025-04;164957
+Apex Industria;Industria;60;2025-04;116062
+Vitalis Saude;Saude;30;2025-04;58003
+Rede Ancora Varejo;Varejo;28;2025-04;98823
+TecnoSfera Software;Tecnologia;30;2025-04;134621
+Construtora Horizonte;Construcao;75;2025-04;69183
+Grupo Delta Logistica;Logistica;45;2025-04;78710
+Onix Energia;Energia;60;2025-04;52000
+Nimbus Telecom;Telecom;30;2025-04;68972
+Praia Hotelaria;Turismo;40;2025-04;38669
+Banco Meridiano;Servicos Financeiros;45;2025-05;164604
+Apex Industria;Industria;60;2025-05;119507
+Vitalis Saude;Saude;30;2025-05;66905
+Rede Ancora Varejo;Varejo;28;2025-05;118799
+TecnoSfera Software;Tecnologia;30;2025-05;152572
+Construtora Horizonte;Construcao;75;2025-05;71867
+Grupo Delta Logistica;Logistica;45;2025-05;78264
+Onix Energia;Energia;60;2025-05;61911
+Nimbus Telecom;Telecom;30;2025-05;76215
+Praia Hotelaria;Turismo;40;2025-05;39356
+Banco Meridiano;Servicos Financeiros;45;2025-06;162622
+Apex Industria;Industria;60;2025-06;129313
+Vitalis Saude;Saude;30;2025-06;79234
+Rede Ancora Varejo;Varejo;28;2025-06;137787
+TecnoSfera Software;Tecnologia;30;2025-06;162826
+Construtora Horizonte;Construcao;75;2025-06;71308
+Grupo Delta Logistica;Logistica;45;2025-06;78561
+Onix Energia;Energia;60;2025-06;70313
+Nimbus Telecom;Telecom;30;2025-06;79320
+Praia Hotelaria;Turismo;40;2025-06;38716
+Banco Meridiano;Servicos Financeiros;45;2025-07;167552
+Apex Industria;Industria;60;2025-07;149241
+Vitalis Saude;Saude;30;2025-07;94269
+Rede Ancora Varejo;Varejo;28;2025-07;153682
+TecnoSfera Software;Tecnologia;30;2025-07;166610
+Construtora Horizonte;Construcao;75;2025-07;70389
+Grupo Delta Logistica;Logistica;45;2025-07;83590
+Onix Energia;Energia;60;2025-07;76436
+Nimbus Telecom;Telecom;30;2025-07;79639
+Praia Hotelaria;Turismo;40;2025-07;38592
+Banco Meridiano;Servicos Financeiros;45;2025-08;164404
+Apex Industria;Industria;60;2025-08;158927
+Vitalis Saude;Saude;30;2025-08;97447
+Rede Ancora Varejo;Varejo;28;2025-08;145894
+TecnoSfera Software;Tecnologia;30;2025-08;147718
+Construtora Horizonte;Construcao;75;2025-08;63818
+Grupo Delta Logistica;Logistica;45;2025-08;84798
+Onix Energia;Energia;60;2025-08;70806
+Nimbus Telecom;Telecom;30;2025-08;70193
+Praia Hotelaria;Turismo;40;2025-08;35995
+Banco Meridiano;Servicos Financeiros;45;2025-09;189160
+Apex Industria;Industria;60;2025-09;186471
+Vitalis Saude;Saude;30;2025-09;106652
+Rede Ancora Varejo;Varejo;28;2025-09;146706
+TecnoSfera Software;Tecnologia;30;2025-09;144509
+Construtora Horizonte;Construcao;75;2025-09;67909
+Grupo Delta Logistica;Logistica;45;2025-09;99374
+Onix Energia;Energia;60;2025-09;69979
+Nimbus Telecom;Telecom;30;2025-09;69575
+Praia Hotelaria;Turismo;40;2025-09;39665
+Banco Meridiano;Servicos Financeiros;45;2025-10;216495
+Apex Industria;Industria;60;2025-10;205459
+Vitalis Saude;Saude;30;2025-10;107776
+Rede Ancora Varejo;Varejo;28;2025-10;139174
+TecnoSfera Software;Tecnologia;30;2025-10;141721
+Construtora Horizonte;Construcao;75;2025-10;74613
+Grupo Delta Logistica;Logistica;45;2025-10;113583
+Onix Energia;Energia;60;2025-10;66184
+Nimbus Telecom;Telecom;30;2025-10;70353
+Praia Hotelaria;Turismo;40;2025-10;44642
+Banco Meridiano;Servicos Financeiros;45;2025-11;243560
+Apex Industria;Industria;60;2025-11;214676
+Vitalis Saude;Saude;30;2025-11;103678
+Rede Ancora Varejo;Varejo;28;2025-11;131431
+TecnoSfera Software;Tecnologia;30;2025-11;146773
+Construtora Horizonte;Construcao;75;2025-11;84459
+Grupo Delta Logistica;Logistica;45;2025-11;125724
+Onix Energia;Energia;60;2025-11;63539
+Nimbus Telecom;Telecom;30;2025-11;75402
+Praia Hotelaria;Turismo;40;2025-11;50758
+Banco Meridiano;Servicos Financeiros;45;2025-12;268391
+Apex Industria;Industria;60;2025-12;216793
+Vitalis Saude;Saude;30;2025-12;98862
+Rede Ancora Varejo;Varejo;28;2025-12;130978
+TecnoSfera Software;Tecnologia;30;2025-12;163812
+Construtora Horizonte;Construcao;75;2025-12;96998
+Grupo Delta Logistica;Logistica;45;2025-12;135241
+Onix Energia;Energia;60;2025-12;65409
+Nimbus Telecom;Telecom;30;2025-12;85943
+Praia Hotelaria;Turismo;40;2025-12;57573

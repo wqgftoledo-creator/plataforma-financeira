@@ -20,9 +20,9 @@ Plataforma/
     └── config.json          ← nome do cliente exibido na tela
 ```
 
-A plataforma tem **duas abas**: **Financeiro** e **Comercial**. Cada planilha alimenta uma parte:
+A plataforma tem **três abas**: **Financeiro**, **Clientes** e **Comercial**. Cada planilha alimenta uma parte:
 - `financeiro.*` → KPIs financeiros, margens, despesas.
-- `clientes.*` → seção "Receita por cliente" e o KPI de **prazo médio de recebimento**.
+- `clientes.*` → "Receita por cliente", KPI de **prazo médio de recebimento** e a aba **Clientes** (portfólio: novos, retidos em alta/queda e perdidos vs. ano anterior; consulta de vendas por cliente).
 - `comercial.*` → aba **Comercial** (funil de visitas e conversões).
 
 **Planilha `clientes`** — colunas: `cliente ; segmento ; prazo_dias ; mes ; faturamento`
