@@ -13,10 +13,23 @@ Plataforma/
 ├── index.html              ← a plataforma (não precisa editar)
 ├── README.md               ← este guia
 └── data/
-    ├── financeiro.xlsx      ← SUA PLANILHA (a fonte de dados — é o que você atualiza)
-    ├── financeiro.csv       ← alternativa em CSV (opcional)
+    ├── financeiro.xlsx      ← receita, custos, despesas por mês (planilha principal)
+    ├── financeiro.csv       ← alternativa em CSV
+    ├── clientes.xlsx        ← faturamento por cliente/mês (compõe a receita)
+    ├── comercial.xlsx       ← funil: visitas, leads, propostas, vendas (aba Comercial)
     └── config.json          ← nome do cliente exibido na tela
 ```
+
+A plataforma tem **duas abas**: **Financeiro** e **Comercial**. Cada planilha alimenta uma parte:
+- `financeiro.*` → KPIs financeiros, margens, despesas.
+- `clientes.*` → seção "Receita por cliente" e o KPI de **prazo médio de recebimento**.
+- `comercial.*` → aba **Comercial** (funil de visitas e conversões).
+
+**Planilha `clientes`** — colunas: `cliente ; segmento ; prazo_dias ; mes ; faturamento`
+(uma linha por cliente por mês; `prazo_dias` é o prazo de recebimento daquele cliente).
+
+**Planilha `comercial`** — colunas: `mes ; visitas ; leads ; propostas ; vendas ; investimento`
+(uma linha por mês).
 
 A plataforma lê, nesta ordem: `data/financeiro.xlsx` → `data/financeiro.csv`.
 Ou seja: **basta manter sua planilha em `data/financeiro.xlsx`.**
